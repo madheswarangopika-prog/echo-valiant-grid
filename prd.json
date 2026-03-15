@@ -1,0 +1,485 @@
+{
+  "project_metadata": {
+    "project_name": "harvest-link-velocity",
+    "project_category": "Marketplace",
+    "description": "HarvestLink is an online farm-to-consumer marketplace that empowers farmers to list and sell their products directly to customers, simplifying local, transparent, and fresh food commerce.",
+    "core_purpose": "Connect farmers directly to consumers for farm-fresh product sales.",
+    "target_audience": "Consumers",
+    "key_features": [
+      "Role-based authentication for farmers and customers",
+      "Product management for farmers (add/view products)",
+      "Marketplace product listings and ordering for customers",
+      "Farmer dashboard to view orders",
+      "Earthy, agricultural design theme"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Serve as the landing page introducing the platform and allowing the user to choose their role.",
+        "sections": [
+          "Hero Role Selection",
+          "About App Blurb"
+        ],
+        "content_notes": "Hero section covers most of the screen with a large title ('HarvestLink'), a brief value prop ('Connecting Farms to Your Table'), and visually prominent 'I'm a Farmer' and 'I'm a Customer' buttons. The background features agriculture-themed color palette (greens, browns) and subtle farming icons. Each button navigates to the respective login route. Below, a short about blurb. Footer always visible. Slide-up/fade-in motion for hero elements.",
+        "data_needs": [],
+        "is_protected": false
+      },
+      {
+        "page_name": "FarmerLogin",
+        "route": "/farmer-login",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Allow farmers to log in and access their dashboard.",
+        "sections": [
+          "Login Form Section"
+        ],
+        "content_notes": "Focused login form for farmers with a welcoming headline, username/password fields, and 'Login' button. The form card uses farming green palette, features a small farmer icon. Error and loading states. Submit button triggers login with Farmer role. Footer at the bottom.",
+        "data_needs": [
+          "/api/auth/login"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "FarmerDashboard",
+        "route": "/farmer-dashboard",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Provide farmers with an overview of their products and received orders.",
+        "sections": [
+          "Product List",
+          "Order List",
+          "Add Product CTA"
+        ],
+        "content_notes": "Farmer dashboard with greeting, summary (e.g., 'Your Products', 'Recent Orders'). Two main panels: product list (shows what this farmer has listed); recent orders placed by customers. Prominent button to 'Add Product'. Uses FarmerProductList and OrderList components, with dashboard icons, and earthy/barn UI accent. Responsive single column on mobile, double column on desktop.",
+        "data_needs": [
+          "/api/products",
+          "/api/orders/farmer"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "AddProduct",
+        "route": "/add-product",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Allow a farmer to add a new product to their marketplace offering.",
+        "sections": [
+          "Add Product Form"
+        ],
+        "content_notes": "Full-width form with labeled inputs for crop name, price, and quantity. Subtle icon or illustration at top. Validation for required fields and numeric input. On submit, posts to backend and returns to dashboard. Slide-in motion for form display. Mobile-friendly.",
+        "data_needs": [
+          "/api/products"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "CustomerLogin",
+        "route": "/customer-login",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Allow customers to log in and access the product marketplace.",
+        "sections": [
+          "Login Form Section"
+        ],
+        "content_notes": "Customer login page mirrors farmer login but with customer icon and brown color accent. Welcoming headline. Username and password fields. 'Login' submits as customer role. Error and loading state handling. Footer at the bottom.",
+        "data_needs": [
+          "/api/auth/login"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "CustomerDashboard",
+        "route": "/customer-dashboard",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Marketplace view for customers to browse products and place orders.",
+        "sections": [
+          "Product Listing"
+        ],
+        "content_notes": "Card grid or table layout displaying all available products (crop name, price, available quantity, farmer). Each item has 'Order' button that opens order flow/modal. Earthy highlight for pricing, farm/fresh icons, responsive for mobile (single column). All product data fetched from backend. Slide-up motion for each row/card.",
+        "data_needs": [
+          "/api/products",
+          "/api/orders"
+        ],
+        "is_protected": true
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "responsive, with icons and earthy color accent",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Farmer Login",
+          "route": "/farmer-login"
+        },
+        {
+          "label": "Customer Login",
+          "route": "/customer-login"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "CLAYMORPHISM",
+      "color_scheme": "Earth tones: forest green (#52734D), soil brown (#6C584C), wheat yellow (#EFD6AC), clay orange (#C97D60), white background",
+      "primary_color": "#52734D",
+      "secondary_color": "#6C584C",
+      "accent_color": "#A3B18A",
+      "font_family": "Nunito, sans-serif",
+      "font_type": "Soft, rounded, highly readable",
+      "border_radius": "rounded-xl",
+      "shadow_style": "Claymorphism 4-layer squishy shadows",
+      "animation_style": "Framer Motion slide-up, fade-in; natural springy interactions; bouncy button states",
+      "interaction_style": "Bouncy, elastic, tactile with squishy button feedback"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "used_on": [
+          "Home",
+          "FarmerLogin",
+          "FarmerDashboard",
+          "AddProduct",
+          "CustomerLogin",
+          "CustomerDashboard"
+        ],
+        "purpose": "Top site navigation with brand name, responsive navbar, navigation links, and role-based context.",
+        "props": [
+          "userRole",
+          "onLogout"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "used_on": [
+          "Home",
+          "FarmerLogin",
+          "FarmerDashboard",
+          "AddProduct",
+          "CustomerLogin",
+          "CustomerDashboard"
+        ],
+        "purpose": "Sitewide footer with natural, earthy theme, branding, and copyright.",
+        "props": []
+      },
+      {
+        "component_name": "RoleSelectionCard",
+        "type": "utility",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Displays two large options/buttons for 'I'm a Farmer' and 'I'm a Customer', each as a stylized card with relevant icons and colors.",
+        "props": [
+          "onFarmerClick",
+          "onCustomerClick"
+        ]
+      },
+      {
+        "component_name": "ProductTable",
+        "type": "data",
+        "used_on": [
+          "CustomerDashboard"
+        ],
+        "purpose": "Displays a list/table of products (crop name, price, quantity, farmer name). Includes an 'Order' button for customers.",
+        "props": [
+          "products",
+          "onOrder"
+        ]
+      },
+      {
+        "component_name": "FarmerProductList",
+        "type": "data",
+        "used_on": [
+          "FarmerDashboard"
+        ],
+        "purpose": "Lists the products added by the logged-in farmer in the dashboard.",
+        "props": [
+          "products"
+        ]
+      },
+      {
+        "component_name": "OrderList",
+        "type": "data",
+        "used_on": [
+          "FarmerDashboard"
+        ],
+        "purpose": "Displays recent orders for the farmer (which customers have ordered which products, status).",
+        "props": [
+          "orders"
+        ]
+      },
+      {
+        "component_name": "ProductForm",
+        "type": "form",
+        "used_on": [
+          "AddProduct"
+        ],
+        "purpose": "Form for farmers to add a new product with fields for crop name, price, quantity.",
+        "props": [
+          "onSubmit"
+        ]
+      },
+      {
+        "component_name": "LoginForm",
+        "type": "form",
+        "used_on": [
+          "FarmerLogin",
+          "CustomerLogin"
+        ],
+        "purpose": "Reusable login form for both farmer and customer login, with username and password fields.",
+        "props": [
+          "role",
+          "onSubmit"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "max-w-4xl",
+      "spacing": "10vh 5vw",
+      "footer_links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Farmer Login",
+          "route": "/farmer-login"
+        },
+        {
+          "label": "Customer Login",
+          "route": "/customer-login"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user (farmer or customer) and issue JWT token.",
+        "request_body": "{\"username\": \"string\", \"password\": \"string\", \"role\": \"string (either 'farmer' or 'customer')\"}",
+        "response": "{\"token\": \"string\", \"user\": {\"id\": \"int\", \"username\": \"string\", \"role\": \"string\"}}",
+        "auth": true,
+        "used_by": [
+          "FarmerLogin",
+          "CustomerLogin"
+        ]
+      },
+      {
+        "endpoint": "/api/products",
+        "method": "POST",
+        "purpose": "Add a new product (farmer only).",
+        "request_body": "{\"crop_name\": \"string\", \"price\": \"float\", \"quantity\": \"int\"}",
+        "response": "{\"id\": \"int\", \"crop_name\": \"string\", \"price\": \"float\", \"quantity\": \"int\", \"farmer_id\": \"int\"}",
+        "auth": true,
+        "used_by": [
+          "AddProduct"
+        ]
+      },
+      {
+        "endpoint": "/api/products",
+        "method": "GET",
+        "purpose": "List all products for customers (and for farmer's product management).",
+        "request_body": "",
+        "response": "[{\"id\": \"int\", \"crop_name\": \"string\", \"price\": \"float\", \"quantity\": \"int\", \"farmer\": {\"id\": \"int\", \"username\": \"string\"}}]",
+        "auth": true,
+        "used_by": [
+          "CustomerDashboard",
+          "FarmerDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/orders/farmer",
+        "method": "GET",
+        "purpose": "List all orders for the logged-in farmer.",
+        "request_body": "",
+        "response": "[{\"id\": \"int\", \"product\": {\"id\": \"int\", \"crop_name\": \"string\"}, \"customer\": {\"id\": \"int\", \"username\": \"string\"}, \"quantity\": \"int\", \"status\": \"string\"}]",
+        "auth": true,
+        "used_by": [
+          "FarmerDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/orders",
+        "method": "POST",
+        "purpose": "Place an order for a product (customer only).",
+        "request_body": "{\"product_id\": \"int\", \"quantity\": \"int\"}",
+        "response": "{\"id\": \"int\", \"product_id\": \"int\", \"customer_id\": \"int\", \"quantity\": \"int\", \"status\": \"string\"}",
+        "auth": true,
+        "used_by": [
+          "CustomerDashboard"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "User",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "username",
+              "type": "string"
+            },
+            {
+              "name": "password_hash",
+              "type": "string"
+            },
+            {
+              "name": "role",
+              "type": "string"
+            }
+          ],
+          "relationships": [
+            "hasMany: Product",
+            "hasMany: Order"
+          ],
+          "indexes": [
+            "username",
+            "role"
+          ]
+        },
+        {
+          "model_name": "Product",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "crop_name",
+              "type": "string"
+            },
+            {
+              "name": "price",
+              "type": "float"
+            },
+            {
+              "name": "quantity",
+              "type": "int"
+            },
+            {
+              "name": "farmer_id",
+              "type": "uint"
+            }
+          ],
+          "relationships": [
+            "belongsTo: User (Farmer)",
+            "hasMany: Order"
+          ],
+          "indexes": [
+            "crop_name",
+            "farmer_id"
+          ]
+        },
+        {
+          "model_name": "Order",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uint"
+            },
+            {
+              "name": "product_id",
+              "type": "uint"
+            },
+            {
+              "name": "customer_id",
+              "type": "uint"
+            },
+            {
+              "name": "quantity",
+              "type": "int"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "relationships": [
+            "belongsTo: User (Customer)",
+            "belongsTo: Product"
+          ],
+          "indexes": [
+            "product_id",
+            "customer_id"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "password",
+      "providers": [
+        "JWT"
+      ],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "0MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React.js",
+      "routing": "React Router DOM",
+      "styling": "Tailwind CSS v4 (customized with earthy palette + CLAYMORPHISM rules)",
+      "state_management": "React useState/useContext",
+      "animation": "Framer Motion (slide up/fade, bouncy elastic interactions, microtransitions)",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router-dom@^7.0.0",
+        "@tailwindcss/postcss@^4.0.0",
+        "tailwindcss@^4.0.0",
+        "@tailwindcss/vite",
+        "autoprefixer@^10.4.21",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "@faker-js/faker",
+        "vite@^6.1.0",
+        "postcss@^8.5.1"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "JWT (username and password) for farmers and customers",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/dgrijalva/jwt-go",
+        "golang.org/x/crypto/bcrypt"
+      ]
+    }
+  }
+}

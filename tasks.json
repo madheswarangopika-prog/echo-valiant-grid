@@ -1,0 +1,282 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-03-15T09:18:26.402239716Z",
+  "total_tasks": 23,
+  "completed_tasks": 6,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "backend",
+      "type": "api",
+      "title": "Create User GORM model (defines farmers and customers)",
+      "description": "Implement the User database model using GORM in Go, defining fields id (uint), username (string), password_hash (string), and role (string). Add relationships: hasMany (Product, Order), and indexes on username and role.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/models/User.go"
+    },
+    {
+      "id": "task_002",
+      "category": "backend",
+      "type": "api",
+      "title": "Create Product GORM model",
+      "description": "Implement the Product database model using GORM in Go, with fields id (uint), crop_name (string), price (float), quantity (int), farmer_id (uint).  Add relationships: belongsTo User (Farmer), hasMany Order. Indexes for crop_name, and farmer_id.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/models/Product.go"
+    },
+    {
+      "id": "task_003",
+      "category": "backend",
+      "type": "api",
+      "title": "Create Order GORM model",
+      "description": "Implement the Order database model using GORM in Go, including fields id (uint), product_id (uint), customer_id (uint), quantity (int), and status (string). Add belongsTo (User as Customer), belongsTo (Product). Add indexes for product_id and customer_id.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/backend/models/Order.go"
+    },
+    {
+      "id": "task_004",
+      "category": "backend",
+      "type": "api",
+      "title": "Implement authentication endpoint (login, JWT issuance)",
+      "description": "Implement the POST /api/auth/login endpoint in Go with Gin to authenticate both farmers and customers by verifying username, password, and role using JWT. Reference User model for user lookup and bcrypt for password verification. Return JWT and user info. Required by FarmerLogin and CustomerLogin pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "/backend/api/auth/login.go"
+    },
+    {
+      "id": "task_005",
+      "category": "backend",
+      "type": "api",
+      "title": "Implement Add Product endpoint (farmer only)",
+      "description": "Implement POST /api/products endpoint in Go with Gin for authenticated farmers to add a new product. Validate request, attach farmer_id, store using GORM Product model. Used by AddProduct page.",
+      "status": "pending",
+      "dependencies": [
+        "task_002",
+        "task_001"
+      ],
+      "file_path": "/backend/api/products/post.go"
+    },
+    {
+      "id": "task_006",
+      "category": "backend",
+      "type": "api",
+      "title": "Implement List Products endpoint",
+      "description": "Implement GET /api/products endpoint in Go with Gin to list all products for authenticated users. Support customer and farmer listing (with joined farmer info). Uses GORM Product and User models. Used by CustomerDashboard and FarmerDashboard pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_002",
+        "task_001"
+      ],
+      "file_path": "/backend/api/products/get.go"
+    },
+    {
+      "id": "task_007",
+      "category": "backend",
+      "type": "api",
+      "title": "Implement Farmer Orders endpoint",
+      "description": "Implement GET /api/orders/farmer endpoint in Go with Gin for authenticated farmers to retrieve all orders for their products. Query Order and Product models filtered to logged-in farmer. Used by FarmerDashboard.",
+      "status": "pending",
+      "dependencies": [
+        "task_003",
+        "task_002",
+        "task_001"
+      ],
+      "file_path": "/backend/api/orders/farmer.go"
+    },
+    {
+      "id": "task_008",
+      "category": "backend",
+      "type": "api",
+      "title": "Implement Place Order endpoint (customer only)",
+      "description": "Implement POST /api/orders endpoint in Go with Gin for authenticated customers to place an order for a given product and quantity. Reference Product and User models. Used by CustomerDashboard page.",
+      "status": "pending",
+      "dependencies": [
+        "task_003",
+        "task_002",
+        "task_001"
+      ],
+      "file_path": "/backend/api/orders/post.go"
+    },
+    {
+      "id": "task_009",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create Home page for platform introduction and role selection",
+      "description": "Implement the Home page (route: /) in React as an introduction and role selection landing. Integrate RoleSelectionCard component for choosing Farmer or Customer (navigates to respective login routes), include Header and Footer layout, main hero with motion, and about blurb. Footer always visible. Use earth-tone theme.",
+      "status": "completed",
+      "dependencies": [],
+      "file_path": "/frontend/src/pages/Home.jsx",
+      "completed_at": "2026-03-15T09:19:52.48269189Z"
+    },
+    {
+      "id": "task_010",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create FarmerLogin page (form + auth flow)",
+      "description": "Implement the FarmerLogin page (/farmer-login) in React, using the LoginForm component (with role='farmer'). Consumes backend POST /api/auth/login. Show loading, error, and success states. Layout with Header and Footer. Route farmer to dashboard on successful login.",
+      "status": "completed",
+      "dependencies": [
+        "task_014"
+      ],
+      "file_path": "/frontend/src/pages/FarmerLogin.jsx",
+      "completed_at": "2026-03-15T09:19:32.3633481Z"
+    },
+    {
+      "id": "task_011",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create CustomerLogin page (form + auth flow)",
+      "description": "Implement the CustomerLogin page (/customer-login) in React, using the LoginForm component (with role='customer'). Consumes backend POST /api/auth/login. Handle loading, error, and success states. Layout with Header and Footer. Route customer to dashboard on successful login.",
+      "status": "completed",
+      "dependencies": [
+        "task_014"
+      ],
+      "file_path": "/frontend/src/pages/CustomerLogin.jsx",
+      "completed_at": "2026-03-15T09:19:50.669043057Z"
+    },
+    {
+      "id": "task_012",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create FarmerDashboard page (products + orders overview)",
+      "description": "Implement the FarmerDashboard page (/farmer-dashboard) in React to show logged-in farmers their products and recent orders. Use FarmerProductList and OrderList components, integrating data from /api/products and /api/orders/farmer. Add prominent Add Product CTA. Protected by authentication. Layout includes Header, Footer, and dashboard UI accent/theme.",
+      "status": "completed",
+      "dependencies": [
+        "task_015",
+        "task_016",
+        "task_017"
+      ],
+      "file_path": "/frontend/src/pages/FarmerDashboard.jsx",
+      "completed_at": "2026-03-15T09:19:44.520428865Z"
+    },
+    {
+      "id": "task_013",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create AddProduct page (farmer create product flow)",
+      "description": "Implement AddProduct page (/add-product) in React for farmers. Uses ProductForm component to submit a new product via /api/products (POST). Validate fields, handle API responses, return to dashboard on success. Includes Header and Footer. Slide-in animation for mobile-friendliness. Protected by authentication.",
+      "status": "completed",
+      "dependencies": [
+        "task_018"
+      ],
+      "file_path": "/frontend/src/pages/AddProduct.jsx",
+      "completed_at": "2026-03-15T09:19:40.96608324Z"
+    },
+    {
+      "id": "task_014",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create CustomerDashboard page (marketplace view + customer order)",
+      "description": "Implement CustomerDashboard page (/customer-dashboard) in React, displaying all available products using ProductTable component. Fetch product list from /api/products (GET). On 'Order' button, POST to /api/orders. Include Header and Footer. Protected route for customers. Responsive grid, animated product listing cards.",
+      "status": "completed",
+      "dependencies": [
+        "task_019"
+      ],
+      "file_path": "/frontend/src/pages/CustomerDashboard.jsx",
+      "started_at": "2026-03-15T09:19:10.835915287Z",
+      "completed_at": "2026-03-15T09:19:59.979849118Z"
+    },
+    {
+      "id": "task_015",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create RoleSelectionCard component",
+      "description": "Implement the RoleSelectionCard component for the Home page. Shows two prominent cards: 'I'm a Farmer' and 'I'm a Customer,' each with icon and color as per earth-tone theme, and triggers respective navigation. Props: onFarmerClick, onCustomerClick.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/RoleSelectionCard.jsx"
+    },
+    {
+      "id": "task_016",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create Header component (responsive navigation with role context)",
+      "description": "Implement the Header layout component. Shows platform branding, responsive nav links (Home, Farmer Login, Customer Login) with icons, and role-based context. Props: userRole, onLogout.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/Header.jsx"
+    },
+    {
+      "id": "task_017",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create Footer component (brand/footer styling)",
+      "description": "Implement the Footer layout component for consistent sitewide styling. Use earthy color palette, branding, and copyright. Appear on all pages.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/Footer.jsx"
+    },
+    {
+      "id": "task_018",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create FarmerProductList component",
+      "description": "Implement the FarmerProductList data component used in FarmerDashboard for listing products belonging to the logged-in farmer. Props: products.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/FarmerProductList.jsx"
+    },
+    {
+      "id": "task_019",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create OrderList component",
+      "description": "Implement the OrderList data component used in FarmerDashboard for listing recent orders for the logged-in farmer. Props: orders.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/OrderList.jsx"
+    },
+    {
+      "id": "task_020",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create ProductForm component",
+      "description": "Implement the ProductForm component for AddProduct page. Renders input fields for crop name, price, and quantity with validation. Calls onSubmit prop when ready.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/ProductForm.jsx"
+    },
+    {
+      "id": "task_021",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create LoginForm component",
+      "description": "Implement the LoginForm component, reusable for FarmerLogin and CustomerLogin pages. Props: role (for page context), onSubmit (auth handler). Renders username, password fields, handles state, and error display.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/LoginForm.jsx"
+    },
+    {
+      "id": "task_022",
+      "category": "frontend",
+      "type": "page",
+      "title": "Create ProductTable component",
+      "description": "Implement the ProductTable component for CustomerDashboard, showing list/table of available products with info and Order button. Props: products, onOrder callback.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/components/ProductTable.jsx"
+    },
+    {
+      "id": "task_023",
+      "category": "frontend",
+      "type": "entry",
+      "title": "Create App.jsx main entry point (full context: pages, routes, APIs, data models)",
+      "description": "Implement frontend/src/App.jsx as the React application's main entry point. Integrate all page routes using React Router: Home (/), FarmerLogin (/farmer-login), CustomerLogin (/customer-login), FarmerDashboard (/farmer-dashboard), AddProduct (/add-product), and CustomerDashboard (/customer-dashboard). Import all shared components (Header, Footer, RoleSelectionCard, ProductForm, LoginForm, FarmerProductList, OrderList, ProductTable). List all backend API endpoints used: POST /api/auth/login, POST /api/products, GET /api/products, GET /api/orders/farmer, POST /api/orders. List all relevant database models: User, Product, Order. Ensure full context-aware routing, authentication logic, protected route checks, and theme providing the CLAYMORPHISM earth-tone design throughout the app.",
+      "status": "pending",
+      "dependencies": [
+        "task_009",
+        "task_010",
+        "task_011",
+        "task_012",
+        "task_013",
+        "task_014"
+      ],
+      "file_path": "/frontend/src/App.jsx"
+    }
+  ]
+}
